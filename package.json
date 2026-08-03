@@ -1,0 +1,13 @@
+{
+  "name": "aditya-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website for Aditya Raj Srivastava",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

@@ -4,8 +4,8 @@
   "description": "Portfolio website for Aditya Raj Srivastava",
   "main": "index.html",
   "scripts": {
-    "start": "serve .",
-    "dev": "serve ."
+    "start": "npx -y serve . -p 3000",
+    "dev": "npx -y serve . -p 3000"
   },
   "devDependencies": {
     "serve": "^14.2.4"

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030712">
     <link rel="icon" href="ars logo.png">
     <title>Aditya Raj Srivastava | Full-Stack Software Engineer & AI Architect</title>
     
@@ -124,19 +125,59 @@
             </nav>
 
             <!-- Right Controls -->
-            <div class="flex items-center space-x-2.5">
-                <button class="open-cmd-palette hidden sm:inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono hover:border-cyan-500/40 hover:text-cyan-400 transition shadow-inner">
+            <div class="flex items-center space-x-2">
+                <button class="open-cmd-palette inline-flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono hover:border-cyan-500/40 hover:text-cyan-400 transition shadow-inner">
                     <i class="fas fa-search text-cyan-400"></i>
-                    <span class="text-[11px]">Search</span>
-                    <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400 border border-slate-700">⌘K</kbd>
+                    <span class="hidden sm:inline text-[11px]">Search</span>
+                    <kbd class="hidden sm:inline px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400 border border-slate-700">⌘K</kbd>
                 </button>
 
-                <a href="#contact" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-mono font-bold text-xs hover:bg-cyan-400 transition shadow-md shadow-cyan-500/20 flex items-center space-x-1.5">
+                <a href="#contact" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-mono font-bold text-xs hover:bg-cyan-400 transition shadow-md shadow-cyan-500/20 flex items-center space-x-1">
                     <span>Contact</span>
                     <i class="fas fa-arrow-right text-[10px]"></i>
                 </a>
+
+                <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 transition">
+                    <i class="fas fa-bars text-sm"></i>
+                </button>
             </div>
 
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-nav-drawer" class="lg:hidden hidden fixed top-20 left-4 right-4 z-40 bg-[#070c18]/95 backdrop-blur-2xl border border-slate-800 rounded-2xl p-4 shadow-2xl space-y-2 font-mono text-xs text-slate-200">
+            <a href="#story" class="block px-4 py-2.5 rounded-xl hover:bg-slate-800/80 hover:text-cyan-400 transition flex items-center justify-between">
+                <span>// 01. Story & Vision</span>
+                <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+            </a>
+            <a href="#live-stats" class="block px-4 py-2.5 rounded-xl hover:bg-slate-800/80 hover:text-cyan-400 transition flex items-center justify-between">
+                <span>// 02. Live Telemetry</span>
+                <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+            </a>
+            <a href="#projects" class="block px-4 py-2.5 rounded-xl hover:bg-slate-800/80 hover:text-cyan-400 transition flex items-center justify-between">
+                <span>// 03. Products & Case Studies</span>
+                <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+            </a>
+            <a href="#ai-hub" class="block px-4 py-2.5 rounded-xl hover:bg-slate-800/80 hover:text-cyan-400 transition flex items-center justify-between">
+                <span>// 04. Applied AI & Vision Hub</span>
+                <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+            </a>
+            <a href="#system-design" class="block px-4 py-2.5 rounded-xl hover:bg-slate-800/80 hover:text-cyan-400 transition flex items-center justify-between">
+                <span>// 05. Systems & Architecture</span>
+                <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+            </a>
+            <a href="#stack" class="block px-4 py-2.5 rounded-xl hover:bg-slate-800/80 hover:text-cyan-400 transition flex items-center justify-between">
+                <span>// 06. Skills Matrix</span>
+                <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+            </a>
+            <a href="#experience" class="block px-4 py-2.5 rounded-xl hover:bg-slate-800/80 hover:text-cyan-400 transition flex items-center justify-between">
+                <span>// 07. Engineering Career</span>
+                <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+            </a>
+            <a href="#certificates" class="block px-4 py-2.5 rounded-xl hover:bg-slate-800/80 hover:text-cyan-400 transition flex items-center justify-between">
+                <span>// 08. Verified Certifications</span>
+                <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+            </a>
         </div>
     </header>
 
@@ -156,9 +197,9 @@
                     <!-- Left: Kinetic Typography & Bio -->
                     <div class="lg:col-span-7 space-y-6">
                         
-                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-400">
+                        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-400 shadow-inner">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span>Full-Stack & Applied AI Engineer</span>
+                            <span id="hero-role-typer" class="font-bold">Full-Stack & Applied AI Engineer</span>
                         </div>
 
                         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-100 tracking-tight leading-none">
@@ -698,8 +739,13 @@
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 leading-relaxed">
-                        <div class="text-cyan-400 font-bold mb-2">// EXAMPLE_INDEX_OPTIMIZATION</div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 leading-relaxed relative group">
+                        <div class="flex items-center justify-between text-cyan-400 font-bold mb-2">
+                            <span>// EXAMPLE_INDEX_OPTIMIZATION</span>
+                            <button class="copy-trigger text-slate-500 hover:text-cyan-400 transition flex items-center gap-1 font-normal text-[10px]" data-copy="CREATE INDEX CONCURRENTLY idx_users_email_status ON users(email, status) WHERE status = 'active';">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
                         <code>CREATE INDEX CONCURRENTLY idx_users_email_status ON users(email, status) WHERE status = 'active';</code>
                         <p class="text-slate-400 mt-2">Reduces query response times by 70% across high-frequency user authentication checks.</p>
                     </div>
@@ -717,8 +763,13 @@
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 leading-relaxed">
-                        <div class="text-emerald-400 font-bold mb-2">// REST_API_CONTRACT</div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 leading-relaxed relative group">
+                        <div class="flex items-center justify-between text-emerald-400 font-bold mb-2">
+                            <span>// REST_API_CONTRACT</span>
+                            <button class="copy-trigger text-slate-500 hover:text-emerald-400 transition flex items-center gap-1 font-normal text-[10px]" data-copy="GET /api/v1/telemetry?fields=repos,leetcode,stars -> 200 OK (Cache-Control: public, max-age=3600)">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
                         <code>GET /api/v1/telemetry?fields=repos,leetcode,stars -> 200 OK (Cache-Control: public, max-age=3600)</code>
                         <p class="text-slate-400 mt-2">Architected 5+ production REST APIs reducing downstream defects by 30%.</p>
                     </div>
@@ -736,8 +787,13 @@
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 leading-relaxed">
-                        <div class="text-rose-400 font-bold mb-2">// SECURITY_MIDDLEWARE</div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 leading-relaxed relative group">
+                        <div class="flex items-center justify-between text-rose-400 font-bold mb-2">
+                            <span>// SECURITY_MIDDLEWARE</span>
+                            <button class="copy-trigger text-slate-500 hover:text-rose-400 transition flex items-center gap-1 font-normal text-[10px]" data-copy="Authorization: Bearer <JWT_TOKEN> -> Verified against RSA public key -> Enforce Role Permissions">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
                         <code>Authorization: Bearer &lt;JWT_TOKEN&gt; -> Verified against RSA public key -> Enforce Role Permissions</code>
                         <p class="text-slate-400 mt-2">Implemented across ERP SaaS modules securing applications serving 100+ active users.</p>
                     </div>
@@ -1110,6 +1166,7 @@
     </div>
 
     <!-- SCRIPT INCLUSIONS -->
+    <script src="js/hero-typer.js"></script>
     <script src="js/cursor-spotlight.js"></script>
     <script src="js/terminal-console.js"></script>
     <script src="js/command-palette.js"></script>
@@ -1118,6 +1175,30 @@
     <script src="js/ai-system-design.js"></script>
     <script src="js/certificates-stack.js"></script>
     <script src="js/contact.js"></script>
+
+    <!-- Mobile Drawer Navigation Handler -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('mobile-menu-toggle');
+            const drawer = document.getElementById('mobile-nav-drawer');
+            if (toggleBtn && drawer) {
+                toggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    drawer.classList.toggle('hidden');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!drawer.contains(e.target) && e.target !== toggleBtn) {
+                        drawer.classList.add('hidden');
+                    }
+                });
+                drawer.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        drawer.classList.add('hidden');
+                    });
+                });
+            }
+        });
+    </script>
 
     <!-- Lenis Smooth Scroll Initialization -->
     <script>

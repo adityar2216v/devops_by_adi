@@ -14,6 +14,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const commandHistory = [];
     let historyIndex = -1;
 
+    const validCommandsList = [
+        'help', 'whoami', 'skills', 'projects', 'ai', 
+        'system-design', 'stats', 'experience', 'contact', 
+        'matrix', 'sudo hire', 'clear'
+    ];
+
     const commands = {
         'help': `
 <span class="text-cyan-400 font-bold">AVAILABLE SYSTEM COMMANDS:</span>
@@ -25,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <span class="text-emerald-400 font-bold">stats</span>        - Live LeetCode, GitHub & Codolio telemetry metrics
   <span class="text-emerald-400 font-bold">experience</span>   - Internships, engineering roles & leadership history
   <span class="text-emerald-400 font-bold">contact</span>      - Instant communication channels & location
+  <span class="text-emerald-400 font-bold">matrix</span>       - Toggle Cybernetic Digital Rain background mode
   <span class="text-emerald-400 font-bold">sudo hire</span>    - Fast-track recruiter briefing & direct outreach
   <span class="text-emerald-400 font-bold">clear</span>        - Clear the terminal screen
 `,
@@ -39,7 +46,7 @@ Motto: <span class="text-emerald-400 font-semibold">"I build products. Not proje
         'skills': `
 <span class="text-cyan-400 font-bold">[ENGINEERING SKILL MATRIX]</span>
 <span class="text-amber-400">Frontend Architecture:</span> React, Next.js 15, TypeScript, Tailwind CSS v4, HTML5/CSS3
-<span class="text-emerald-400">Backend & Systems:</span> Node.js, Express, Python (Flask/FastAPI), Rest APIs, WebSockets
+<span class="text-emerald-400">Backend & Systems:</span> Node.js, Express, Python (Flask/FastAPI), REST APIs, WebSockets
 <span class="text-violet-400">AI & Computer Vision:</span> OpenCV, MediaPipe, Speech Processing, PyTorch, LLM Prompt Engineering, RAG
 <span class="text-cyan-400">Databases & Cloud:</span> PostgreSQL, Supabase, MySQL, MongoDB, Vercel Edge, Docker Basics
 <span class="text-rose-400">Problem Solving:</span> Data Structures & Algorithms, System Design, OOP & SOA Patterns
@@ -89,6 +96,11 @@ Location: <span class="text-amber-400">Greater Noida, Uttar Pradesh, India 🇮�
 GitHub: <span class="text-slate-300">github.com/adityar2216v</span>
 LinkedIn: <span class="text-slate-300">linkedin.com/in/aditya-raj-srivastava-401b75328</span>
 `,
+        'matrix': `
+<span class="text-emerald-400 font-bold">[CYBERNETIC MATRIX MODE]</span>
+Toggled Cybernetic Matrix Digital Rain background mode on Hero Canvas!
+Type <span class="text-cyan-400 font-bold">matrix</span> again to restore default particle particle grid.
+`,
         'sudo hire': `
 <span class="text-emerald-400 font-bold">🚀 RECRUITER FAST-TRACK ACTIVATED:</span>
 Aditya is actively seeking Full-Time & Internship roles in Full-Stack Software Engineering, AI Engineering, and Product Development.
@@ -126,6 +138,12 @@ Aditya is actively seeking Full-Time & Internship roles in Full-Stack Software E
             return;
         }
 
+        if (cleanCmd === 'matrix') {
+            printOutput(commands['matrix']);
+            window.dispatchEvent(new CustomEvent('toggle-matrix-rain'));
+            return;
+        }
+
         if (cleanCmd === 'sudo hire') {
             printOutput(commands['sudo hire']);
             const contactSection = document.getElementById('contact');
@@ -153,9 +171,19 @@ Aditya is actively seeking Full-Time & Internship roles in Full-Stack Software E
         terminalInput.value = '';
     });
 
-    // Terminal History Navigation (Up/Down Arrow)
+    // Terminal Navigation & Autocompletion (Tab / Up / Down)
     terminalInput.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowUp') {
+        if (e.key === 'Tab') {
+            e.preventDefault();
+            const val = terminalInput.value.trim().toLowerCase();
+            if (!val) return;
+            const matches = validCommandsList.filter(c => c.startsWith(val));
+            if (matches.length === 1) {
+                terminalInput.value = matches[0];
+            } else if (matches.length > 1) {
+                printOutput(`<span class="text-slate-500">Possible completions: ${matches.join(', ')}</span>`);
+            }
+        } else if (e.key === 'ArrowUp') {
             if (historyIndex > 0) {
                 historyIndex--;
                 terminalInput.value = commandHistory[historyIndex];

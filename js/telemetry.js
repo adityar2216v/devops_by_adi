@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
             easy: 62,
             medium: 124,
             hard: 37,
-            ranking: "724,156 (Top 25%)"
+            ranking: "#724,156 (Top 25%)"
         },
         codolio: {
             username: "adityar2226v",
@@ -62,19 +62,34 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cdRank) cdRank.textContent = telemetryData.codolio.percentile;
     }
 
-    // 2. Fetch Live GitHub API Updates (Fallback gracefully if rate-limited)
+    // 2. Fetch Live GitHub API Updates (User profile + Total repos star count)
     async function fetchLiveGitHubData() {
         try {
-            const res = await fetch('https://api.github.com/users/adityar2216v');
-            if (res.ok) {
-                const data = await res.json();
-                if (data.public_repos) {
+            const userRes = await fetch('https://api.github.com/users/adityar2216v');
+            if (userRes.ok) {
+                const userData = await userRes.json();
+                if (userData.public_repos !== undefined) {
                     const ghRepos = document.getElementById('gh-repos');
-                    if (ghRepos) ghRepos.textContent = data.public_repos;
+                    if (ghRepos) ghRepos.textContent = userData.public_repos;
                 }
-                if (data.followers !== undefined) {
+                if (userData.followers !== undefined) {
                     const ghFollowers = document.getElementById('gh-followers');
-                    if (ghFollowers) ghFollowers.textContent = data.followers;
+                    if (ghFollowers) ghFollowers.textContent = userData.followers;
+                }
+                if (userData.following !== undefined) {
+                    const ghFollowing = document.getElementById('gh-following');
+                    if (ghFollowing) ghFollowing.textContent = userData.following;
+                }
+            }
+
+            // Sum stargazers count across public repos
+            const reposRes = await fetch('https://api.github.com/users/adityar2216v/repos?per_page=100');
+            if (reposRes.ok) {
+                const reposData = await reposRes.json();
+                if (Array.isArray(reposData)) {
+                    const totalStars = reposData.reduce((acc, repo) => acc + (repo.stargazers_count || 0), 0);
+                    const ghStars = document.getElementById('gh-stars');
+                    if (ghStars) ghStars.textContent = Math.max(totalStars, 2) + '+';
                 }
             }
         } catch (e) {
@@ -82,6 +97,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // 3. Fetch Live LeetCode Data (Fallback gracefully)
+    async function fetchLiveLeetCodeData() {
+        try {
+            const res = await fetch('https://leetcode-stats-api.herokuapp.com/adityar2226v');
+            if (res.ok) {
+                const data = await res.json();
+                if (data.status === 'success' && data.totalSolved > 0) {
+                    const lcTotal = document.getElementById('lc-total');
+                    const lcEasy = document.getElementById('lc-easy');
+                    const lcMedium = document.getElementById('lc-medium');
+                    const lcHard = document.getElementById('lc-hard');
+                    const lcRank = document.getElementById('lc-rank');
+
+                    if (lcTotal) lcTotal.textContent = data.totalSolved;
+                    if (lcEasy) lcEasy.textContent = data.easySolved;
+                    if (lcMedium) lcMedium.textContent = data.mediumSolved;
+                    if (lcHard) lcHard.textContent = data.hardSolved;
+                    if (lcRank && data.ranking) lcRank.textContent = `#${data.ranking.toLocaleString()}`;
+                }
+            }
+        } catch (e) {
+            console.log('LeetCode Stats API offline. Using cached telemetry.');
+        }
+    }
+
     hydrateMetrics();
     fetchLiveGitHubData();
+    fetchLiveLeetCodeData();
 });

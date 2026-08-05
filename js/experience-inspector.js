@@ -309,8 +309,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <!-- Code Snippet -->
-                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 font-mono text-[11px] text-slate-300 overflow-x-auto">
-                    <div class="text-[10px] text-slate-500 mb-1">// ARCHITECTURE_MANIFEST</div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 font-mono text-[11px] text-slate-300 overflow-x-auto relative group">
+                    <div class="flex items-center justify-between text-[10px] text-slate-500 mb-1">
+                        <span>// ARCHITECTURE_MANIFEST</span>
+                        <button class="copy-trigger text-slate-500 hover:text-cyan-400 transition flex items-center gap-1" data-copy="${data.codeSnippet.replace(/"/g, '&quot;')}">
+                            <i class="fas fa-copy text-[10px]"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
                     <pre class="text-cyan-300"><code>${data.codeSnippet}</code></pre>
                 </div>
             </div>

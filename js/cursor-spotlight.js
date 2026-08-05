@@ -67,13 +67,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 3. Lightweight Hero Canvas Particles
+    // 3. Lightweight Hero Canvas Particles & Matrix Mode
     const canvas = document.getElementById('hero-canvas');
     if (!canvas || !canvas.parentElement) return;
 
     const ctx = canvas.getContext('2d', { alpha: true });
     let width = canvas.width = canvas.parentElement.offsetWidth;
     let height = canvas.height = canvas.parentElement.offsetHeight;
+
+    let isMatrixMode = false;
+    const matrixChars = "01ADITYA_OS_SYSTEM_DESIGN_AI_CV_VISION_221_LEETCODE";
+    const fontSize = 14;
+    let columns = Math.floor(width / fontSize);
+    let drops = Array(columns).fill(1);
+
+    window.addEventListener('toggle-matrix-rain', () => {
+        isMatrixMode = !isMatrixMode;
+        if (isMatrixMode) {
+            columns = Math.floor(width / fontSize);
+            drops = Array(columns).fill(1);
+        }
+    });
 
     let resizeTimeout;
     window.addEventListener('resize', () => {
@@ -82,6 +96,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!canvas.parentElement) return;
             width = canvas.width = canvas.parentElement.offsetWidth;
             height = canvas.height = canvas.parentElement.offsetHeight;
+            columns = Math.floor(width / fontSize);
+            drops = Array(columns).fill(1);
         }, 150);
     }, { passive: true });
 
@@ -114,48 +130,70 @@ document.addEventListener('DOMContentLoaded', () => {
         mouseY = -1000;
     });
 
-    function animateParticles() {
-        ctx.clearRect(0, 0, width, height);
+    function renderMatrixRain() {
+        ctx.fillStyle = 'rgba(3, 7, 18, 0.15)';
+        ctx.fillRect(0, 0, width, height);
 
-        for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            
-            p.x += p.vx;
-            p.y += p.vy;
+        ctx.fillStyle = '#06b6d4';
+        ctx.font = `${fontSize}px monospace`;
 
-            if (p.x < 0) p.x = width;
-            if (p.x > width) p.x = 0;
-            if (p.y < 0) p.y = height;
-            if (p.y > height) p.y = 0;
+        for (let i = 0; i < drops.length; i++) {
+            const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
 
-            const dx = mouseX - p.x;
-            const dy = mouseY - p.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist < 100) {
-                const angle = Math.atan2(dy, dx);
-                const force = (100 - dist) / 100;
-                p.x -= Math.cos(angle) * force * 1.2;
-                p.y -= Math.sin(angle) * force * 1.2;
+            if (drops[i] * fontSize > height && Math.random() > 0.975) {
+                drops[i] = 0;
             }
+            drops[i]++;
+        }
+    }
 
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = p.alpha;
-            ctx.fill();
+    function animateParticles() {
+        if (isMatrixMode) {
+            renderMatrixRain();
+        } else {
+            ctx.clearRect(0, 0, width, height);
 
-            for (let j = i + 1; j < particles.length; j++) {
-                const p2 = particles[j];
-                const distance = Math.hypot(p.x - p2.x, p.y - p2.y);
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                
+                p.x += p.vx;
+                p.y += p.vy;
 
-                if (distance < 90) {
-                    ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.strokeStyle = '#06b6d4';
-                    ctx.globalAlpha = (1 - distance / 90) * 0.12;
-                    ctx.stroke();
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+                if (p.y < 0) p.y = height;
+                if (p.y > height) p.y = 0;
+
+                const dx = mouseX - p.x;
+                const dy = mouseY - p.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist < 100) {
+                    const angle = Math.atan2(dy, dx);
+                    const force = (100 - dist) / 100;
+                    p.x -= Math.cos(angle) * force * 1.2;
+                    p.y -= Math.sin(angle) * force * 1.2;
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.alpha;
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const distance = Math.hypot(p.x - p2.x, p.y - p2.y);
+
+                    if (distance < 90) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = '#06b6d4';
+                        ctx.globalAlpha = (1 - distance / 90) * 0.12;
+                        ctx.stroke();
+                    }
                 }
             }
         }

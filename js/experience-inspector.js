@@ -5,41 +5,13 @@
 
 const experienceData = [
     {
-        id: "abhinav",
-        role: "Web Developer",
-        company: "Abhinav Immigration Services Pvt. Ltd.",
-        commit: "#a7f3e12",
-        branch: "prod/active",
-        branchClass: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-        period: "June 2026 – Present",
-        location: "Nehru Place, New Delhi",
-        tagline: "Building scalable web solutions and enterprise business software modules.",
-        highlights: [
-            "Architected responsive web modules and user interfaces for high-traffic immigration workflows.",
-            "Optimized frontend asset loading and bundle chunking, resulting in faster first contentful paint.",
-            "Engineered Supabase and PostgreSQL database integrations securing user authentication and data flows."
-        ],
-        metrics: [
-            { label: "PAGE RENDER", value: "35% Faster" },
-            { label: "DB INTEGRATION", value: "PostgreSQL" },
-            { label: "STACK", value: "TypeScript & Python" }
-        ],
-        stack: ["TypeScript", "Python", "Flask", "Supabase", "PostgreSQL", "Tailwind CSS"],
-        codeSnippet: `const abhinavDevStack = {
-    frontend: "TypeScript + Tailwind CSS v4",
-    backend: "Python / Flask REST APIs",
-    database: "PostgreSQL + Supabase Auth",
-    status: "PROD_DEPLOYED"
-};`
-    },
-    {
         id: "youthtalks",
         role: "Web Developer",
         company: "TheYouthTalks",
         commit: "#c8b9d40",
         branch: "feat/frontend",
         branchClass: "text-cyan-400 border-cyan-500/30 bg-cyan-500/10",
-        period: "June 2026 – Present",
+        period: "June 2026 – December 2026",
         location: "India (Remote)",
         tagline: "Developing modern digital platforms and reusable component UI libraries.",
         highlights: [
@@ -59,6 +31,34 @@ const experienceData = [
         <p>{content}</p>
     </article>
 );`
+    },
+    {
+        id: "abhinav",
+        role: "Web Developer",
+        company: "Abhinav Immigration Services Pvt. Ltd.",
+        commit: "#a7f3e12",
+        branch: "prod/delivered",
+        branchClass: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
+        period: "June 2026 – July 2026",
+        location: "Nehru Place, New Delhi",
+        tagline: "Building scalable web solutions and enterprise business software modules.",
+        highlights: [
+            "Architected responsive web modules and user interfaces for high-traffic immigration workflows.",
+            "Optimized frontend asset loading and bundle chunking, resulting in faster first contentful paint.",
+            "Engineered Supabase and PostgreSQL database integrations securing user authentication and data flows."
+        ],
+        metrics: [
+            { label: "PAGE RENDER", value: "35% Faster" },
+            { label: "DB INTEGRATION", value: "PostgreSQL" },
+            { label: "STACK", value: "TypeScript & Python" }
+        ],
+        stack: ["TypeScript", "Python", "Flask", "Supabase", "PostgreSQL", "Tailwind CSS"],
+        codeSnippet: `const abhinavDevStack = {
+    frontend: "TypeScript + Tailwind CSS v4",
+    backend: "Python / Flask REST APIs",
+    database: "PostgreSQL + Supabase Auth",
+    status: "PROD_DEPLOYED"
+};`
     },
     {
         id: "codealpha",
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
         specInspector.innerHTML = `
             <div class="animate-fade-in space-y-4">
                 <!-- Top IDE Tab Header -->
-                <div class="flex items-center justify-between pb-3 border-b border-slate-800 font-mono text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800 font-mono text-xs">
                     <div class="flex items-center space-x-2">
                         <i class="fas fa-file-code text-cyan-400"></i>
                         <span class="text-slate-200 font-bold">${data.id}_spec.ts</span>

@@ -81,8 +81,8 @@ Motto: <span class="text-emerald-400 font-semibold">"I build products. Not proje
 `,
         'experience': `
 <span class="text-emerald-400 font-bold">[ENGINEERING EXPERIENCE TIMELINE]</span>
-• <span class="text-slate-100 font-bold">Abhinav Immigration Services</span> - Web Developer (June 2026 – Present)
-• <span class="text-slate-100 font-bold">TheYouthTalks</span> - Web Developer (June 2026 – Present)
+• <span class="text-slate-100 font-bold">TheYouthTalks</span> - Web Developer (June 2026 – December 2026)
+• <span class="text-slate-100 font-bold">Abhinav Immigration Services</span> - Web Developer (June 2026 – July 2026)
 • <span class="text-slate-100 font-bold">CodeAlpha</span> - Full Stack Intern (May 2026 – June 2026)
 • <span class="text-slate-100 font-bold">Codec Technologies</span> - Artificial Intelligence Intern (May 2026 – June 2026)
 • <span class="text-slate-100 font-bold">Developers Arena</span> - Development & Python Intern (July 2025 – Nov 2025)
